@@ -24,12 +24,10 @@
       <form id="wishForm">
         <label for="friendName">YOUR NAME</label>
         <input id="friendName" maxlength="32" autocomplete="given-name" placeholder="Enter your name" required>
-        <label for="instagramUser">INSTAGRAM USERNAME <span>OPTIONAL · NO PASSWORD</span></label>
-        <input id="instagramUser" maxlength="30" autocomplete="off" spellcheck="false" placeholder="@yourusername">
         <div class="avatar-preview" id="avatarPreview">
           <div class="avatar-boom boom-a">✦</div><div class="avatar-boom boom-b">✧</div>
-          <div class="avatar-ring"><img id="avatarImage" src="{{ url_for('static', filename='cute-avatar.svg') }}" alt="Cute default avatar"></div>
-          <span id="avatarCaption">A little cute magic ✨</span>
+          <div class="avatar-ring"><img id="avatarImage" src="{{ url_for('static', filename='new-year-avatar.webp') }}" alt="New Year 2027 golden star mascot avatar"></div>
+          <span id="avatarCaption">Your New Year avatar ✨</span>
         </div>
         <label for="wish">YOUR 2027 WISH <span>OPTIONAL</span></label>
         <input id="wish" maxlength="90" placeholder="What are you wishing for?">
@@ -54,7 +52,7 @@
       <div class="kicker"><i></i> A MESSAGE FROM DRAMA TEAM <i></i></div>
       <p class="overline">THIS MOMENT IS YOURS</p>
       <h2 class="greeting">Happy New Year,<br><em id="displayName">Friend</em>!</h2>
-      <div class="reveal-avatar-wrap" id="revealAvatarWrap"><img id="revealAvatar" src="{{ url_for('static', filename='cute-avatar.svg') }}" alt="Surprise avatar"></div>
+      <div class="reveal-avatar-wrap" id="revealAvatarWrap"><img id="revealAvatar" src="{{ url_for('static', filename='new-year-avatar.webp') }}" alt="New Year 2027 golden star mascot avatar"></div>
       <div class="year-scene"><div class="year-old">GOODBYE, 2026</div><div class="year-new"><span>202</span><span class="digit"><i>6</i><b>7</b></span></div><div class="year-caption">HELLO, NEW POSSIBILITIES</div></div>
       <div class="divider"><span>✦</span><i></i><span>✧</span><i></i><span>✦</span></div>
       <h3>May this year feel extraordinary.</h3>
@@ -64,6 +62,6 @@
       <div class="actions"><button class="cta" id="share" type="button"><span>Share this moment</span><b>↗</b></button><button class="ghost" id="again" type="button">↻ &nbsp;Experience again</button></div>
     </section>
   </main>
-  <footer><span>© 2027 DRAMA TEAM</span><span>MADE FOR GOOD MEMORIES <b>✦</b></span><a class="avatar-credit" href="https://unavatar.io" target="_blank" rel="noopener">Avatars provided by Unavatar</a></footer>
+  <footer><span>© 2027 DRAMA TEAM</span><span>MADE FOR GOOD MEMORIES <b>✦</b></span></footer>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body></html>
