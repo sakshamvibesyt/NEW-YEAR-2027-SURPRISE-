@@ -37,3 +37,19 @@ body.mood-purple{background:radial-gradient(ellipse at 50% 0%,#38235b,#151025 52
 .reveal-avatar-wrap:before,.reveal-avatar-wrap:after{content:"✦";position:absolute;color:#ffe7ad;font-size:23px;text-shadow:0 0 15px #f4d48a;animation:boomPulse 1.3s ease-in-out infinite}
 .reveal-avatar-wrap:before{top:-13px;left:8px}.reveal-avatar-wrap:after{right:-10px;bottom:4px;animation-delay:.5s}
 .reveal-avatar-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#171126;animation:avatarFloat 3.2s ease-in-out infinite}
+
+.avatar-preview{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;margin:18px auto 22px;isolation:isolate}
+.avatar-ring{width:118px;height:118px;border-radius:50%;padding:5px;position:relative;background:conic-gradient(from 0deg,#f4d48a,#b89bff,#ff9bc9,#f4d48a);box-shadow:0 0 24px #d4b0ff40;animation:avatarFloat 3.4s ease-in-out infinite,avatarSpin 12s linear infinite}
+.avatar-ring:before,.avatar-ring:after{content:"";position:absolute;inset:-12px;border:1px dashed #f1d38a55;border-radius:50%;animation:avatarSpin 18s linear infinite}
+.avatar-ring:after{inset:-22px;border-color:#d8b5ff30;animation-direction:reverse}
+.avatar-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#171126;display:block}
+.avatar-preview span{font-size:12px;color:#c8b8dc}
+.avatar-boom{position:absolute;color:#f4d48a;text-shadow:0 0 12px #f4d48a;animation:boomPulse 1.8s ease-in-out infinite;pointer-events:none}
+.boom-a{left:calc(50% - 78px);top:18px}.boom-b{right:calc(50% - 78px);bottom:35px;animation-delay:.7s}
+@keyframes avatarFloat{50%{transform:translateY(-7px)}}
+@keyframes avatarSpin{to{transform:rotate(360deg)}}
+@keyframes boomPulse{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+.reveal-avatar-wrap{width:145px;height:145px;margin:18px auto 26px;position:relative;padding:5px;border-radius:50%;background:conic-gradient(#f4d48a,#c2a3ff,#ff9bc9,#f4d48a);box-shadow:0 0 35px #d4b0ff55;animation:avatarFloat 3s ease-in-out infinite}
+.reveal-avatar-wrap:before{content:"";position:absolute;inset:-20px;border:1px dashed #f1d38a65;border-radius:50%;animation:avatarSpin 14s linear infinite}
+.reveal-avatar-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#171126}
+.avatar-credit{font-size:10px;opacity:.5;margin-left:12px;color:inherit}

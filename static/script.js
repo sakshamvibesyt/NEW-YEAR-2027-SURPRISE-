@@ -5,13 +5,23 @@ const instaInput=document.getElementById("instagramUser"),avatarImage=document.g
 const defaultAvatar="/static/cute-avatar.svg";
 function setAvatar(username){
   const clean=(username||"").trim().replace(/^@/,"").replace(/[^a-zA-Z0-9._]/g,"").slice(0,30);
-  const url=clean ? "https://unavatar.io/instagram/"+encodeURIComponent(clean) : defaultAvatar;
+  const url=clean ? "https://unavatar.io/instagram/"+encodeURIComponent(clean)+"?fallback="+encodeURIComponent(location.origin+defaultAvatar) : defaultAvatar;
   avatarImage.src=url;revealAvatar.src=url;
   avatarCaption.textContent=clean ? "@"+clean+" · avatar loading…" : "A little cute magic ✨";
 }
 instaInput.addEventListener("input",()=>setAvatar(instaInput.value));
 avatarImage.addEventListener("load",()=>{avatarCaption.textContent=instaInput.value.trim() ? "@"+instaInput.value.trim().replace(/^@/,"")+" ✨" : "A little cute magic ✨"});
-avatarImage.addEventListener("error",()=>{avatarImage.src=defaultAvatar;revealAvatar.src=defaultAvatar;avatarCaption.textContent="Cute magic avatar ✨"});
+avatarImage.addEventListener("error",()=>{
+  const username=(instaInput.value||"").trim().replace(/^@/,"");
+  if(username && !avatarImage.dataset.retried){
+    avatarImage.dataset.retried="1";
+    avatarImage.src="https://unavatar.io/instagram/"+encodeURIComponent(username)+"?fallback="+encodeURIComponent(location.origin+defaultAvatar)+"&refresh=1";
+  }else{
+    avatarImage.src=defaultAvatar;revealAvatar.src=defaultAvatar;avatarCaption.textContent="Instagram DP couldn't load · cute avatar shown ✨";
+  }
+});
+avatarImage.addEventListener("load",()=>{avatarImage.dataset.retried="";});
+
 revealAvatar.addEventListener("error",()=>{revealAvatar.src=defaultAvatar});
 setAvatar("");
 document.querySelectorAll(".mood").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".mood").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");mood=btn.dataset.mood;}));
