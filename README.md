@@ -29,5 +29,6 @@ The page now includes ambient sky-shoot rockets, animated trails, multi-color fi
 
 The presence store is in process memory. It works for a single Render web-service instance; if you scale to multiple instances or need durable analytics, use a shared Redis/database store.
 
-## Optional Instagram username avatar
-The login form now accepts an optional Instagram username (never ask for an Instagram password). It tries to load a public profile avatar through the third-party Unavatar service; Instagram access restrictions mean this lookup can fail or be rate-limited. On failure, a built-in cute animated-style SVG avatar is shown instead. Avatar is previewed and displayed in the reveal card, with a glowing ring and sparkle/boom animations. This is best-effort and not an official Instagram API integration.
+
+
+Avatar: the page now uses a built-in New Year 2027 mascot avatar. No Instagram username or external avatar lookup is required.
