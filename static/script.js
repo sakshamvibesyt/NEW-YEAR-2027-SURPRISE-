@@ -11,3 +11,13 @@ function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=inne
 function burst(x,y){for(let i=0;i<54;i++){const a=Math.random()*Math.PI*2,s=1.1+Math.random()*3.6;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,max:80,size:1+Math.random()*2.2,hue:[42,275,320][Math.floor(Math.random()*3)]})}}
 function fireworks(){burst(w*.5,h*.28);setTimeout(()=>burst(w*.2,h*.25),240);setTimeout(()=>burst(w*.8,h*.22),500);setTimeout(()=>burst(w*.5,h*.16),800);if(!raf)animate()}
 function animate(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.987;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},90%,75%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(animate);else{cancelAnimationFrame(raf);raf=0}}
+
+// Decorative celebration-vibe counter (not a real visitor analytics count).
+const liveCountEl = document.getElementById("liveCount");
+let vibeCount = 728;
+function updateVibeCount(){
+  const delta = Math.floor(Math.random()*17)-8;
+  vibeCount = Math.max(500, Math.min(999, vibeCount + delta));
+  if(liveCountEl) liveCountEl.textContent = String(vibeCount);
+}
+setInterval(updateVibeCount, 2300);
