@@ -1,6 +1,6 @@
-# New Year 2027 · Drama Team
+# New Year 2027 Surprise
 
-A premium, responsive New Year greeting experience built on the original Flask project structure.
+A responsive, personalized New Year greeting website built with Flask.
 
 ## Run locally
 ```bash
@@ -9,17 +9,17 @@ python app.py
 ```
 Open http://localhost:5000
 
-## Render Web Service
-Keep this project as a **Web Service** (not Static Site).
+## Deploy on Render
+1. Create a new GitHub repository and upload all files in this folder.
+2. In Render, choose **New + → Blueprint** and connect that repository.
+3. Render detects `render.yaml` and creates the web service.
+4. Deploy. Your page will be available at `https://<service-name>.onrender.com`.
 
-- Runtime: Python 3
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn app:app --workers 1 --threads 8 --timeout 120`
-- Health check path: `/healthz`
+No environment variables or database are required. Friend names and wishes are used in the browser only and are not saved.
 
-The included `render.yaml` preserves the Web Service deployment setup. No database or environment variables are required. Visitor names and wishes stay in the browser and are not saved.
+
+## Live Vibe indicator
+The top-right LIVE VIBE number is a decorative animated counter between 500 and 999. It is **not a real live visitor count**. Real visitor analytics requires shared server-side storage or an analytics service; a random number must not be presented as actual people online.
 
 ## Uptime monitoring
-The `/healthz` endpoint returns HTTP 200 and is intended for health monitoring. Add an HTTP(s) monitor in an uptime-monitoring service using your deployed URL plus `/healthz`.
-
-**Important:** Monitoring is for availability alerts. Do not rely on periodic pings as a guaranteed way to keep a Render Free instance awake; Render controls free-instance spin-down and wake-up behavior. If guaranteed always-on operation is required, use an always-on paid instance or another hosting plan that explicitly includes it.
+Monitor `https://YOUR-SERVICE.onrender.com/healthz` with an HTTP uptime monitor for availability alerts. A monitor ping does not guarantee that a Render Free Web Service stays awake. Render's free instance may spin down after inactivity; guaranteed always-on hosting requires a plan that includes always-on instances.
