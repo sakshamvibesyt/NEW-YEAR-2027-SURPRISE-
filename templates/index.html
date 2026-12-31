@@ -1,63 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100d25">
-  <meta name="description" content="A little New Year surprise for someone special. Happy 2027!">
-  <title>A Little Surprise for You ✨</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="A premium New Year 2027 celebration from Drama Team.">
+  <title>Happy New Year 2027 · Drama Team</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <canvas id="sky"></canvas>
-  <div class="glow glow-one"></div><div class="glow glow-two"></div>
-  <main class="shell">
-    <section class="card" id="intro">
-      <div class="tiny-stars">✦　✧　✦</div>
-      <div class="pill">A LITTLE NEW YEAR SURPRISE</div>
-      <div class="hero-icon">🎀</div>
-      <p class="eyebrow">Before the year begins...</p>
-      <h1>Hey, <span>you!</span></h1>
-      <p class="sub">Someone has made a tiny surprise just for you.<br>But first, let's make it personal. 💗</p>
+  <canvas id="sky" aria-hidden="true"></canvas><div class="noise"></div>
+  <div class="ambient a1"></div><div class="ambient a2"></div><div class="ambient a3"></div>
+  <header class="topbar"><a class="brand" href="/" aria-label="Drama Team home"><span class="brand-mark">D<span>✦</span></span><span>DRAMA <small>CREATIVE TEAM</small></span></a><span class="top-note">A NEW CHAPTER BEGINS</span></header>
+  <main class="stage">
+    <section class="panel intro" id="intro">
+      <div class="kicker"><i></i> THE 2027 EXPERIENCE <i></i></div>
+      <div class="hero-symbol" aria-hidden="true"><span class="halo"></span><span class="gift">✧</span><span class="orbit o1">✦</span><span class="orbit o2">✧</span></div>
+      <p class="overline">A little magic, made to be shared</p>
+      <h1>Happy New Year<br><em>2027</em></h1>
+      <p class="lead">A fresh beginning deserves a little celebration.<br>Let’s make this moment <b>about you.</b></p>
       <form id="wishForm">
-        <label for="friendName">What should I call you?</label>
-        <input id="friendName" maxlength="32" autocomplete="given-name" placeholder="Your lovely name..." required>
-        <label for="wish">One little wish for 2027?</label>
-        <input id="wish" maxlength="90" placeholder="Happiness, success, peace...">
-        <button class="primary" type="submit">Continue <span>✧</span></button>
+        <label for="friendName">YOUR NAME</label>
+        <input id="friendName" maxlength="32" autocomplete="given-name" placeholder="Enter your name" required>
+        <label for="wish">YOUR 2027 WISH <span>OPTIONAL</span></label>
+        <input id="wish" maxlength="90" placeholder="What are you wishing for?">
+        <div class="mood-label">PICK YOUR CELEBRATION MOOD</div>
+        <div class="moods" role="group" aria-label="Celebration mood">
+          <button type="button" class="mood selected" data-mood="glow">✦ &nbsp;Golden glow</button>
+          <button type="button" class="mood" data-mood="purple">💜 &nbsp;Purple mood</button>
+          <button type="button" class="mood" data-mood="party">🎉 &nbsp;Party mode</button>
+        </div>
+        <button class="cta" type="submit"><span>Reveal my surprise</span><b>↗</b></button>
       </form>
-      <p class="micro">Made with good vibes, just for you ✨</p>
+      <div class="made-line"><span>✧</span> CREATED WITH CARE BY <strong>DRAMA TEAM</strong> <span>✧</span></div>
     </section>
 
-    <section class="card loading hidden" id="loading">
-      <div class="loader-orbit"><span>✦</span></div>
-      <p class="eyebrow">Just a moment...</p>
-      <h2 id="loadingText">Wrapping your surprise</h2>
-      <div class="progress"><i></i></div>
-      <p class="sub">Adding a little sparkle to your new year ✨</p>
+    <section class="panel loading hidden" id="loading">
+      <div class="loader"><div class="loader-core">✦</div></div>
+      <p class="overline">PREPARING YOUR MOMENT</p><h2 id="loadingText">Gathering the good vibes...</h2>
+      <div class="progress"><i></i></div><p class="muted">A little sparkle is on its way.</p>
     </section>
 
-    <section class="card reveal hidden" id="reveal">
-      <div class="pill">THE COUNTDOWN IS OVER</div>
-      <p class="eyebrow">A fresh page. A brand-new story.</p>
-      <h2 class="welcome">Happy New Year, <span id="displayName"></span>! 💗</h2>
-      <div class="year-wrap" aria-label="2026 changes into 2027">
-        <div class="year old-year">202<span>6</span></div>
-        <div class="arrow">↓</div>
-        <div class="year new-year"><span>202</span><span class="digit-slot"><span class="flip-six">6</span><span class="seven">7</span></span></div>
-      </div>
-      <div class="sparkle-line">✧　✦　✧　✦　✧</div>
-      <h2 class="wish-title">May your 2027 be magical.</h2>
+    <section class="panel reveal hidden" id="reveal">
+      <div class="kicker"><i></i> A MESSAGE FROM DRAMA TEAM <i></i></div>
+      <p class="overline">THIS MOMENT IS YOURS</p>
+      <h2 class="greeting">Happy New Year,<br><em id="displayName">Friend</em>!</h2>
+      <div class="year-scene"><div class="year-old">GOODBYE, 2026</div><div class="year-new"><span>202</span><span class="digit"><i>6</i><b>7</b></span></div><div class="year-caption">HELLO, NEW POSSIBILITIES</div></div>
+      <div class="divider"><span>✦</span><i></i><span>✧</span><i></i><span>✦</span></div>
+      <h3>May this year feel extraordinary.</h3>
       <p class="message" id="message"></p>
-      <div class="wish-chip" id="wishChip"></div>
-      <div class="signature">With love & good vibes,<br><strong>『 DRAMA 』 × Saksham</strong></div>
-      <button class="secondary" id="again" type="button">Replay the magic ↻</button>
+      <div class="wish-card"><span>YOUR LITTLE 2027 WISH</span><p id="wishChip"></p></div>
+      <div class="signature"><span>WITH GOOD VIBES & BIG DREAMS</span><strong>HAPPY NEW YEAR FROM<br><em>DRAMA TEAM</em></strong><small>Made with ✦ for you</small></div>
+      <div class="actions"><button class="cta" id="share" type="button"><span>Share this moment</span><b>↗</b></button><button class="ghost" id="again" type="button">↻ &nbsp;Experience again</button></div>
     </section>
   </main>
-  <footer>© 2027 · A little happiness, shared with you</footer>
-  <script src="/static/script.js"></script>
-</body>
-</html>
+  <footer><span>© 2027 DRAMA TEAM</span><span>MADE FOR GOOD MEMORIES <b>✦</b></span></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
