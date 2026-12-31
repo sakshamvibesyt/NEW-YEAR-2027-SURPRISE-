@@ -1,6 +1,6 @@
-# New Year 2027 Surprise
+# New Year 2027 · Drama Team
 
-A responsive, personalized New Year greeting website built with Flask.
+A premium, responsive New Year greeting experience built on the original Flask project structure.
 
 ## Run locally
 ```bash
@@ -9,10 +9,17 @@ python app.py
 ```
 Open http://localhost:5000
 
-## Deploy on Render
-1. Create a new GitHub repository and upload all files in this folder.
-2. In Render, choose **New + → Blueprint** and connect that repository.
-3. Render detects `render.yaml` and creates the web service.
-4. Deploy. Your page will be available at `https://<service-name>.onrender.com`.
+## Render Web Service
+Keep this project as a **Web Service** (not Static Site).
 
-No environment variables or database are required. Friend names and wishes are used in the browser only and are not saved.
+- Runtime: Python 3
+- Build command: `pip install -r requirements.txt`
+- Start command: `gunicorn app:app --workers 1 --threads 8 --timeout 120`
+- Health check path: `/healthz`
+
+The included `render.yaml` preserves the Web Service deployment setup. No database or environment variables are required. Visitor names and wishes stay in the browser and are not saved.
+
+## Uptime monitoring
+The `/healthz` endpoint returns HTTP 200 and is intended for health monitoring. Add an HTTP(s) monitor in an uptime-monitoring service using your deployed URL plus `/healthz`.
+
+**Important:** Monitoring is for availability alerts. Do not rely on periodic pings as a guaranteed way to keep a Render Free instance awake; Render controls free-instance spin-down and wake-up behavior. If guaranteed always-on operation is required, use an always-on paid instance or another hosting plan that explicitly includes it.
